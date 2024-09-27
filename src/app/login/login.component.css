@@ -1,0 +1,74 @@
+/* Reset default margin and padding, and set the font for the page */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Centering the login container in the viewport */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f8f9fa; /* Light gray background similar to Bootstrap */
+}
+
+/* Styling the card to mimic Bootstrap card */
+.login-card {
+  width: 100%;
+  max-width: 350px;
+  padding: 20px;
+  border-radius: 0.375rem; /* Bootstrap default border radius */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+}
+
+/* Styling the card title */
+.card-title {
+  color: #343a40; /* Dark color for text, similar to Bootstrap */
+  font-weight: 600; /* Semi-bold font weight */
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+/* Increase spacing between form fields */
+.mat-form-field {
+  width: 100%;
+  margin-bottom: 3rem; /* Increased margin for a lot of space between fields */
+}
+
+/* Customize appearance of form field outline */
+.mat-form-field-appearance-fill .mat-form-field-infix {
+  padding: 0;
+}
+
+/* Label styling */
+.mat-form-field-label {
+  color: #343a40; /* Darker label color */
+}
+
+/* Input field styling */
+input.mat-input-element {
+  height: 3.5rem; /* Increased height for larger input fields */
+  font-size: 1.125rem; /* Larger font size for better readability */
+  padding: 0.75rem; /* Increased padding for a more spacious feel */
+}
+
+/* Styling the login button to look like a Bootstrap button */
+.login-button {
+  width: 100%;
+  height: 3.5rem; /* Slightly taller button */
+  background-color: #007bff; /* Bootstrap primary color */
+  color: #ffffff;
+  font-size: 1.2rem; /* Larger font size for the button */
+  font-weight: 500; /* Medium font weight */
+  border: none;
+  border-radius: 0.25rem; /* Bootstrap border radius */
+  transition: background-color 0.15s ease-in-out; /* Smooth color transition */
+}
+
+.login-button:hover {
+  background-color: #0056b3; /* Darker shade for hover */
+}

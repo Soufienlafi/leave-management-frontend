@@ -1,0 +1,31 @@
+.details li {
+  list-style: none;
+  margin-bottom: 10px;
+}
+
+.img-responsive {
+  max-width: 100%;
+  height: auto;
+}
+
+.jumbotron {
+  margin-bottom: 30px;
+}
+
+.table {
+  margin-top: 20px;
+}
+
+
+.status-icon-text {
+  display: flex;
+  align-items: center;
+}
+
+.status-icon-text i {
+  margin-right: 8px;
+}
+
+.status-text {
+  font-weight: bold;
+}

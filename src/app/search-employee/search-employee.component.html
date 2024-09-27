@@ -1,0 +1,68 @@
+<link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+
+<div class="container">
+  <h3>Search Employee by ID</h3>
+  <form (ngSubmit)="searchEmployee()" #searchForm="ngForm" class="form-inline">
+    <div class="form-group">
+      <label for="employeeId" class="sr-only">Employee ID</label>
+      <input type="number" id="employeeId" [(ngModel)]="employeeId" name="employeeId" class="form-control" placeholder="Employee ID" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+
+  <div *ngIf="employee" class="mt-4">
+    <h4>Employee Details</h4>
+    <table class="table table-striped">
+
+      <tbody>
+        <tr>
+          <th>Name</th>
+          <td>{{ employee.firstName }} {{ employee.lastName }}</td>
+        </tr>
+        <tr>
+          <th>Email</th>
+          <td>{{ employee.email }}</td>
+        </tr>
+        <tr>
+          <th>Department</th>
+          <td>{{ employee.department }}</td>
+        </tr>
+        <tr>
+          <th>Position</th>
+          <td>{{ employee.position }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+
+
+    <h4 class="mt-4">Leave History</h4>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Type</th>
+          <th>Reason</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let leave of leaves">
+          <td>{{ leave.startDate | date }}</td>
+          <td>{{ leave.endDate | date }}</td>
+          <td>{{ leave.leaveTypeId | leaveType }}</td>
+          <td>{{ leave.reason }}</td>
+          <td>{{ leave.status | leaveStatus }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <button class="btn btn-secondary mb-4" (click)="generatePDF()">Print to PDF</button>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger mt-4" role="alert">
+    {{ errorMessage }}
+  </div>
+</div>

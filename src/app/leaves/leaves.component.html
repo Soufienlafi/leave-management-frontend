@@ -1,0 +1,40 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-primary mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand text-white" href="#">Leave Management</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="card">
+    <h3 class="card-header text-center">Leave List</h3>
+    <div class="card-body">
+      <div *ngIf="leaves.length > 0; else noLeaves">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Employee ID</th>
+              <th scope="col">Start Date</th>
+              <th scope="col">End Date</th>
+              <th scope="col">Status</th>
+              <th scope="col">Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let leave of leaves">
+              <td>{{ leave.id }}</td>
+              <td>{{ leave.employeeId }}</td>
+              <td>{{ leave.startDate | date }}</td>
+              <td>{{ leave.endDate | date }}</td>
+              <td>{{ leave.status | leaveStatus }}</td>
+              <td>{{ leave.type }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ng-template #noLeaves>
+        <p class="text-center">No leaves available.</p>
+      </ng-template>
+    </div>
+  </div>
+</div>

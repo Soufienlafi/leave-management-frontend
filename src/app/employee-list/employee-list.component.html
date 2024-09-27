@@ -1,0 +1,45 @@
+<div class="employee-list-card-container">
+  <p-card header="Employee List" class="employee-list-card">
+    <div class="search-container">
+      <div class="p-inputgroup search-bar">
+        <input type="text" pInputText placeholder="Search employees..." [(ngModel)]="searchTerm" (input)="applyFilter($event)" />
+        <span class="p-inputgroup-addon">
+          <i class="pi pi-search"></i>
+        </span>
+      </div>
+    </div>
+
+    <p-table #dt [value]="employees" [paginator]="true" [rows]="10" [globalFilterFields]="['userName', 'email', 'department', 'firstName', 'lastName', 'position']" class="employee-table">
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="id" style="width: 40px;">ID <p-sortIcon field="id"></p-sortIcon></th>
+          <th pSortableColumn="userName" style="width: 100px;">User Name <p-sortIcon field="userName"></p-sortIcon></th>
+          <th pSortableColumn="email" style="width: 120px;">Email <p-sortIcon field="email"></p-sortIcon></th>
+          <th pSortableColumn="department" style="width: 100px;">Department <p-sortIcon field="department"></p-sortIcon></th>
+          <th pSortableColumn="firstName" style="width: 100px;">First Name <p-sortIcon field="firstName"></p-sortIcon></th>
+          <th pSortableColumn="lastName" style="width: 100px;">Last Name <p-sortIcon field="lastName"></p-sortIcon></th>
+          <th pSortableColumn="position" style="width: 100px;">Position <p-sortIcon field="position"></p-sortIcon></th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-employee>
+        <tr>
+          <td>{{ employee.id }}</td>
+          <td>{{ employee.userName }}</td>
+          <td>{{ employee.email }}</td>
+          <td>{{ employee.department }}</td>
+          <td>{{ employee.firstName }}</td>
+          <td>{{ employee.lastName }}</td>
+          <td>{{ employee.position }}</td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7">No employees found.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+</div>
+

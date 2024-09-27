@@ -1,0 +1,48 @@
+<link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+
+<div class="container narrow-container">
+  <div class="panel panel-default leave-request-card">
+    <div class="panel-heading">
+      <h4 class="panel-title">Request Leave</h4>
+    </div>
+    <div class="panel-body">
+      <form (ngSubmit)="onSubmit()" #leaveForm="ngForm" class="leave-form">
+        <div class="form-group">
+          <label for="leaveType">Leave Type</label>
+          <select id="leaveType" class="form-control" [(ngModel)]="leaveRequest.type" name="type" required>
+            <option value="Sick">Sick Leave</option>
+            <option value="Casual">Casual Leave</option>
+            <option value="Annual">Annual Leave</option>
+          </select>
+        </div>
+
+        <div class="form-group row">
+          <div class="col-md-6">
+            <label for="startDate">Start Date</label>
+            <div class="input-group">
+              <ngb-datepicker [(ngModel)]="leaveRequest.startDate" name="startDate" [displayMonths]="1" [outsideDays]="'hidden'" required></ngb-datepicker>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="endDate">End Date</label>
+            <div class="input-group">
+              <ngb-datepicker [(ngModel)]="leaveRequest.endDate" name="endDate" [displayMonths]="1" [outsideDays]="'hidden'" required></ngb-datepicker>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reason">Reason</label>
+          <textarea id="reason" class="form-control" [(ngModel)]="leaveRequest.reason" name="reason"></textarea>
+        </div>
+
+        <div class="form-group">
+          <button class="btn btn-primary" type="submit">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

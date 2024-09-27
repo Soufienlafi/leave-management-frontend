@@ -1,0 +1,35 @@
+
+.employee-list-card-container {
+  display: flex;
+  justify-content: center;
+  padding-left: 3vw; 
+}
+
+/* Style for the card */
+.employee-list-card {
+  width: 70vw; /* Adjust width to fit within the remaining 70% of the viewport width */
+  max-width: 1200px; /* Optional: Set a maximum width to ensure it doesn't get too wide */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional: Add shadow for better visual */
+  background-color: #fff; /* Optional: Add background color for contrast */
+}
+
+/* Make the table take the full width of the card but leave some padding */
+.employee-table {
+  width: 100%; /* Ensure the table uses the full width of the card */
+  box-sizing: border-box; /* Include padding and border in the element's total width and height */
+}
+
+/* Style for the search container to ensure proper alignment */
+.search-container {
+  margin-bottom: 1rem; /* Adds space between the search bar and the table */
+}
+
+/* Optional: Adjustments for smaller screens */
+@media (max-width: 768px) {
+  .employee-list-card-container {
+    padding-left: 10vw; /* Adjust padding for smaller screens */
+  }
+  .employee-list-card {
+    width: 80vw; /* Adjust the card width on smaller screens */
+  }
+}

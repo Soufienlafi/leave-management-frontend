@@ -1,0 +1,43 @@
+<div *ngIf="employee" class="center-form">
+  <div class="form-container">
+    <h2>Edit Profile</h2>
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="userName">User Name:</label>
+        <input id="userName" type="text" class="form-control" [(ngModel)]="employee.userName" name="userName" required>
+      </div>
+
+      <div class="form-group">
+        <label for="firstName">First Name:</label>
+        <input id="firstName" type="text" class="form-control" [(ngModel)]="employee.firstName" name="firstName" required>
+      </div>
+
+      <div class="form-group">
+        <label for="lastName">Last Name:</label>
+        <input id="lastName" type="text" class="form-control" [(ngModel)]="employee.lastName" name="lastName" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input id="email" type="email" class="form-control" [(ngModel)]="employee.email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="department">Department:</label>
+        <input id="department" type="text" class="form-control" [(ngModel)]="employee.department" name="department" required>
+      </div>
+
+      <div class="form-group">
+        <label for="position">Position:</label>
+        <input id="position" type="text" class="form-control" [(ngModel)]="employee.position" name="position" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password (Optional - Leave blank to keep current password):</label>
+        <input id="password" type="password" class="form-control" [(ngModel)]="employee.password" name="password">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<div class="center-form">
+  <div class="form-container">
+    <h2>Add Admin</h2>
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="userName">Username:</label>
+        <input id="userName" type="text" class="form-control" [(ngModel)]="admin.userName" name="userName" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input id="password" type="password" class="form-control" [(ngModel)]="admin.password" name="password" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input id="email" type="email" class="form-control" [(ngModel)]="admin.email" name="email" required>
+      </div>
+
+
+      <button type="submit" class="btn btn-primary">Add Admin</button>
+    </form>
+  </div>
+</div>

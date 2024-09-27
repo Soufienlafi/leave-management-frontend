@@ -1,0 +1,70 @@
+<div class="sidebar" [ngClass]="{ 'retracted': isSidebarRetracted }">
+  <div class="sidebar-header">
+    <button class="toggle-button" (click)="toggleSidebar()">☰</button>
+  </div>
+  <ul class="sidebar-menu">
+    <li *ngIf="isEmployee">
+      <a [routerLink]="['/employee-profile', employeeId]">
+        <i class="fas fa-user"></i>
+        <span *ngIf="!isSidebarRetracted">Profile</span>
+      </a>
+    </li>
+    <li *ngIf="isEmployee">
+      <a routerLink="/request-leave">
+        <i class="fas fa-calendar-plus"></i>
+        <span *ngIf="!isSidebarRetracted">Request Leave</span>
+      </a>
+    </li>
+    <li *ngIf="isAdmin">
+      <a routerLink="/manage-leaves">
+        <i class="fas fa-tasks"></i>
+        <span *ngIf="!isSidebarRetracted">Manage Leaves</span>
+      </a>
+    </li>
+    <li *ngIf="isAdmin">
+      <a routerLink="/employees-list">
+        <i class="fas fa-users"></i>
+        <span *ngIf="!isSidebarRetracted">Employee List</span>
+      </a>
+    </li>
+    <li *ngIf="isAdmin">
+      <a routerLink="/search-Employee">
+        <i class="fas fa-search"></i>
+        <span *ngIf="!isSidebarRetracted">Search Employee</span>
+      </a>
+    </li>
+    <li *ngIf="isAdmin">
+      <a routerLink="/add-employee">
+        <i class="fas fa-user-plus"></i>
+        <span *ngIf="!isSidebarRetracted">Add Employee</span>
+      </a>
+    </li>
+
+
+    <li *ngIf="isEmployee">
+      <a [routerLink]="['/update-profile']">
+        <i class="pi pi-user-edit"></i>
+        <span *ngIf="!isSidebarRetracted">Edit Profile</span>
+      </a>
+    </li>
+
+    <li *ngIf="isAdmin">
+      <a [routerLink]="['/add-admin']">
+        <i class="pi pi-user-plus"></i>
+        <span *ngIf="!isSidebarRetracted">Add Admin</span>
+      </a>
+    </li>
+
+
+    <li *ngIf="isAdmin">
+      <a [routerLink]="['/update-admin', employeeId]" routerLinkActive="active">
+        <i class="pi pi-user-edit"></i>
+        <span *ngIf="!isSidebarRetracted">Edit Profile</span>
+      </a>
+    </li>
+
+  </ul>
+</div>
+<div class="content">
+
+</div>

@@ -1,0 +1,40 @@
+.employee-list-card {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;}
+
+.table {
+  width: 100%;
+}
+
+.table th, .table td {
+  text-align: center;
+  padding: 8px;
+}
+
+.search-container {
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  width: 200px;
+}
+
+.leave-list-card-container {
+  display: flex;
+  justify-content: center;
+  padding-left: 3vw;
+}
+
+.status-icon-text {
+  display: flex;
+  align-items: center;
+}
+
+.status-icon-text i {
+  margin-right: 8px;
+}
+
+.status-text {
+  font-weight: bold;
+}

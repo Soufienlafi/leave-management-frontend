@@ -1,0 +1,66 @@
+<div class="leave-list-card-container">
+  <p-card header="Manage Leaves" class="employee-list-card">
+    <div class="search-container">
+      <div class="p-inputgroup search-bar">
+        <input type="text" pInputText placeholder="Search by Leave ID or Employee ID..." [(ngModel)]="searchTerm" (input)="applyFilter($event)" />
+        <span class="p-inputgroup-addon">
+          <i class="pi pi-search"></i>
+        </span>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <p-table #dt [value]="filteredLeaves" [paginator]="true" [rows]="10" [sortMode]="'multiple'" class="table table-striped table-bordered">
+        <ng-template pTemplate="header">
+          <tr>
+            <th pSortableColumn="id">ID <p-sortIcon field="id"></p-sortIcon></th>
+            <th pSortableColumn="employeeId">Employee ID <p-sortIcon field="employeeId"></p-sortIcon></th>
+            <th pSortableColumn="leaveTypeId">Type <p-sortIcon field="leaveTypeId"></p-sortIcon></th>
+            <th pSortableColumn="startDate">Start Date <p-sortIcon field="startDate"></p-sortIcon></th>
+            <th pSortableColumn="endDate">End Date <p-sortIcon field="endDate"></p-sortIcon></th>
+            <th pSortableColumn="status">Status <p-sortIcon field="status"></p-sortIcon></th>
+            <th>Actions</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-leave>
+          <tr>
+            <td>{{ leave.id }}</td>
+            <td>{{ leave.employeeId }}</td>
+            <td>{{ leave.leaveTypeId | leaveType }}</td>
+            <td>{{ leave.startDate | date }}</td>
+            <td>{{ leave.endDate | date }}</td>
+            <td>
+              <div class="status-icon-text">
+                <ng-container [ngSwitch]="leave.status">
+                  <i *ngSwitchCase="1" class="pi pi-check-circle" title="Approved" style="color: green;"></i>
+                  <i *ngSwitchCase="2" class="pi pi-times-circle" title="Rejected" style="color: red;"></i>
+                  <i *ngSwitchDefault class="pi pi-clock" title="Pending" style="color: orange;"></i>
+                </ng-container>
+                <span class="status-text">
+                  <ng-container [ngSwitch]="leave.status">
+                    <span *ngSwitchCase="1">Approved</span>
+                    <span *ngSwitchCase="2">Rejected</span>
+                    <span *ngSwitchDefault>Pending</span>
+                  </ng-container>
+                </span>
+              </div>
+            </td>
+            <td>
+              <ng-container *ngIf="leave.status !== 1 && leave.status !== 2">
+                <button pButton type="button" class="btn btn-success btn-sm" (click)="approveLeave(leave.id)">Approve</button>
+                <button pButton type="button" class="btn btn-danger btn-sm" (click)="rejectLeave(leave.id)">Reject</button>
+              </ng-container>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="7">No leaves found.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </p-card>
+</div>
